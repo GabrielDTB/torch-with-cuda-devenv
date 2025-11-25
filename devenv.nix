@@ -32,11 +32,8 @@ in
     };
   };
 
-  scripts.hello.exec = "uv run python hello.py";
-
-  enterShell = ''
-    . .devenv/state/venv/bin/activate
+  scripts.hello.exec = ''
     nvcc -V
-    hello
+    uv run python hello.py
   '';
 }
